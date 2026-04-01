@@ -38,7 +38,7 @@ struct AppState {
     last_frame: Instant,
 }
 
-#[expect(dead_code)]
+#[allow(dead_code)]
 struct Renderer {
     surface: Surface<'static>,
     surface_configuration: SurfaceConfiguration,
@@ -123,6 +123,11 @@ impl Renderer {
                 label: Some("Main Encoder"),
             });
 
+        self.queue.write_buffer(
+            &self.camera_buffer,
+            0,
+            bytemuck::cast_slice(&[self.camera_uniform]),
+        );
         {
             let mut render_pass = encoder.begin_render_pass(&RenderPassDescriptor {
                 color_attachments: &[Some(RenderPassColorAttachment {
@@ -249,11 +254,6 @@ impl AppState {
             .camera_controller
             .update_camera(&mut self.renderer.camera);
         self.renderer.camera_uniform.update(&self.renderer.camera);
-        //self.renderer.queue.write_buffer(
-        //    &self.renderer.camera_buffer,
-        //    0,
-        //    bytemuck::cast_slice(&[self.renderer.camera_uniform]),
-        //);
 
         self.last_frame = now;
     }
