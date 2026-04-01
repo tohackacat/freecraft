@@ -1,0 +1,19 @@
+[package]
+name = "freecraft"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1.0.102"
+bytemuck = { version = "1.25.0", features = ["derive"] }
+env_logger = "0.11.10"
+glam = "0.32.1"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+log = "0.4.29"
+pollster = "0.4.0"
+wgpu = "29.0.1"
+winit = "0.30.13"
+
+[lints]
+workspace = true
